@@ -27,8 +27,12 @@
 }
 
 .like-icon .contour {
-  fill: var(--contour-color);
-  transition: fill 0.1s linear;
+  fill: transparent;
+  stroke: var(--contour-color);
+  stroke-width: 2px;
+  transition:
+    fill 0.1s linear,
+    stroke 0.1s linear;
 }
 
 .like-icon .main-body {
@@ -78,7 +82,10 @@
 
 .like-icon.is-liked .contour {
   fill: var(--animation-fill-color);
-  transition: fill 0.3s linear 0.06s;
+  stroke: var(--animation-fill-color);
+  transition:
+    fill 0.3s linear 0.06s,
+    stroke 0.3s linear 0.06s;
 }
 
 .like-icon.is-liked .heart {
