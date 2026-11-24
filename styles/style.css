@@ -1,90 +1,3 @@
-@font-face {
-  font-family: "Press Start 2P";
-  src: url("./PressStart2P-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src:
-    url("./Inter-Variable.woff2") format("woff2 supports variations"),
-    url("./Inter-Variable.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-:root {
-  --font-main: "Inter", sans-serif;
-  --font-accent: "Press Start 2P", monospace;
-  --main-weight: 400;
-  --title-weight: 785;
-  --content-width: clamp(320px, 100%, 700px);
-  --accent-color: #000;
-  --contour-color: #000;
-  --animation-fill-color: #ff0000;
-  --button-bg: #fff;
-  --bg-color: #fff;
-  --button-text-color: #fff;
-  --label-fill-color: #fff;
-  --label-stroke-color: #000;
-  --page-background:
-    repeating-linear-gradient(90deg, #d3d3d3 0 2px, transparent 2px 4px),
-    repeating-linear-gradient(0deg, #d3d3d3 0 2px, transparent 2px 4px),
-    linear-gradient(180deg, #e7e7e7 0%, #e7e7e7 0.01%, #1a1a1a 100%);
-}
-
-*,
-*::after,
-*::before {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-ul,
-ol,
-li {
-  margin: 0;
-  padding: 0;
-}
-
-a {
-  color: inherit;
-}
-
-button,
-input {
-  color: currentColor;
-  font-family: inherit;
-  font-size: inherit;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
-.visually-hidden {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
@@ -144,9 +57,17 @@ ol {
   flex-direction: column;
   width: var(--content-width);
   max-width: 100%;
-  overflow: hidden;
   border: 2px solid var(--accent-color);
   background-color: var(--button-bg);
+}
+
+.card__title {
+  padding: 10px 15px;
+  font-size: 18px;
+  line-height: 1.2;
+  font-variation-settings: "wght" var(--title-weight);
+  overflow-wrap: break-word;
+  border-block-end: 2px solid var(--accent-color);
 }
 
 .card__image-wrapper {
@@ -162,6 +83,11 @@ ol {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
+}
+
+.card__image-start,
+.card__image-clean {
+  object-position: 90% center;
 }
 
 .card__label {
@@ -187,21 +113,10 @@ ol {
   }
 }
 
-.card__title {
-  display: flex;
-  align-items: center;
-  min-block-size: 30px;
-  padding: 5px 10px;
-  font-size: 18px;
-  line-height: 1;
-  font-variation-settings: "wght" var(--title-weight);
-  overflow-wrap: break-word;
-  border-block-end: 2px solid var(--accent-color);
-}
-
 .card__image-wrapper + .card__text {
   margin-block-start: 25px;
 }
+
 .card__text {
   padding: 0 25px;
   font-size: 18px;
@@ -220,13 +135,14 @@ ol {
   gap: 12px;
   padding: 25px;
 }
+
 .card__icon-button {
   display: flex;
   align-items: center;
   justify-content: center;
   inline-size: 40px;
   block-size: 40px;
-  padding: 4px;
+  padding: 0;
   border: 2px solid transparent;
   background: none;
   cursor: pointer;
@@ -346,12 +262,6 @@ ol {
   background-color: rgb(0 0 0 / 0.75);
 }
 
-.card__image-start {
-  filter: none;
-}
-.card__image-clean {
-  filter: sepia(0.6) contrast(0.9);
-}
 .card__image-fail {
   filter: saturate(3) hue-rotate(30deg);
 }
@@ -371,99 +281,6 @@ ol {
   filter: hue-rotate(150deg) contrast(1.2) saturate(1.5);
 }
 
-.like-icon {
-  transform-origin: center;
-}
-
-.like-icon .contour {
-  fill: var(--contour-color);
-  transition: fill 0.1s linear;
-}
-
-.like-icon .main-body {
-  fill: transparent;
-  transition: fill 0.3s linear;
-}
-
-.like-icon .core {
-  fill: transparent;
-  transition: fill 0.3s linear 0.03s;
-}
-
-.like-icon .sparks {
-  fill: var(--animation-fill-color);
-  opacity: 0;
-}
-
-.like-icon:hover .core {
-  fill: var(--contour-color);
-  transition: fill 0.3s linear;
-}
-
-.like-icon:hover .main-body {
-  fill: var(--contour-color);
-  transition: fill 0.3s linear 0.05s;
-}
-
-.like-icon:active .core {
-  fill: var(--animation-fill-color);
-  transition: fill 0.3s linear;
-}
-
-.like-icon:active .main-body {
-  fill: var(--animation-fill-color);
-  transition: fill 0.3s linear 0.05s;
-}
-
-.like-icon.is-liked .core {
-  fill: var(--animation-fill-color);
-  transition: fill 0.3s linear;
-}
-
-.like-icon.is-liked .main-body {
-  fill: var(--animation-fill-color);
-  transition: fill 0.3s linear 0.05s;
-}
-
-.like-icon.is-liked .contour {
-  fill: var(--animation-fill-color);
-  transition: fill 0.3s linear 0.06s;
-}
-
-@keyframes heart-scale {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.25);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes sparks-flash {
-  0% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.like-icon.is-liked .heart {
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: heart-scale 0.3s ease-in 0.1s 1;
-}
-
-.like-icon.is-liked .sparks {
-  animation: sparks-flash 0.3s ease-in 0.3s 1;
-}
-
 @media (width <= 375px) {
   .header {
     padding-block: 60px;
@@ -477,7 +294,7 @@ ol {
     padding-inline: 15px;
   }
   .card__title {
-    padding: 15px;
+    padding: 10px;
     font-size: 16px;
   }
   .card__text {
@@ -491,10 +308,14 @@ ol {
   .save-button {
     inline-size: 100%;
     margin: 40px auto;
+    padding-inline: 5px;
+  }
+  .save-button .button__text {
+    font-size: 12px;
   }
   .dialog[open] {
     grid-template-columns: 1fr;
-    padding: 30px;
+    padding: 20px;
     inline-size: 100%;
   }
   .dialog__icon {
@@ -506,11 +327,4 @@ ol {
   .dialog__button {
     inline-size: 100%;
   }
-}
-.card__image-start {
-  object-position: 90% center;
-}
-
-.card__image-clean {
-  object-position: 90% center;
 }

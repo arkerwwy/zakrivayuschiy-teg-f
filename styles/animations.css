@@ -24,6 +24,8 @@
 
 .like-icon {
   transform-origin: center;
+  inline-size: 39px;
+  block-size: 39px;
 }
 
 .like-icon .contour {
