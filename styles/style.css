@@ -26,7 +26,7 @@
 
 .header__logo {
   font-family: var(--font-accent);
-  font-size: clamp(40px, 8vw, 65px);
+  font-size: clamp(49px, 8vw, 65px);
   font-weight: var(--main-weight);
   line-height: 1;
   margin: 0;
@@ -62,7 +62,7 @@
 }
 
 .card__title {
-  padding: 4px 15px;
+  padding: 4px 10px;
   font-size: 18px;
   line-height: 100%;
   font-variation-settings: "wght" var(--title-weight);
@@ -169,13 +169,27 @@
   gap: 8px;
   overflow: hidden;
   border: 2px solid var(--accent-color);
-  padding: 10px 20px;
+  border-radius: 0;
+  padding: 9px 17px;
   font-family: var(--font-accent);
   font-size: 14px;
   color: var(--button-text-color);
   background-color: var(--button-bg);
   cursor: pointer;
   transition: box-shadow 0.3s ease;
+}
+
+.save-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  inline-size: 335px;
+  max-inline-size: 100%;
+  block-size: 55px;
+  padding: 15px 20px;
+  gap: 8px;
+  margin: 50px auto;
 }
 
 .button:focus {
@@ -302,28 +316,63 @@
   }
 
   .card__title {
-    padding: 8px 12px;
-    font-size: 16px;
+    padding: 4px 10px;
+    font-size: 18px;
+    line-height: 1;
   }
 
   .card__text {
-    padding: 0 12px;
-    font-size: 14px;
-    line-height: 18px;
+    padding: 0 25px;
+    font-size: 18px;
+    line-height: 21px;
+  }
+
+  .card__text:not(:last-of-type) {
+    margin-block-end: 27px;
   }
 
   .card__buttons {
-    padding: 15px;
+    padding: 15px 25px;
+    gap: 10px;
+  }
+
+  .card__like-button {
+    inline-size: 130px;
+    block-size: 38px;
+    padding: 9px 17px;
+  }
+
+  .card__icon-button {
+    inline-size: 38px;
+    block-size: 38px;
+    padding: 0;
+  }
+
+  .card__like-button .button__text {
+    font-size: 14px;
+    line-height: 13px;
+    white-space: nowrap;
   }
 
   .save-button {
+    flex-direction: column;
     inline-size: 100%;
+    max-inline-size: 306px;
+    block-size: 84px;
+    padding: 15px 20px;
+    gap: 8px;
     margin: 50px auto;
-    padding-inline: 5px;
+  }
+
+  .save-button__icon {
+    inline-size: 28px;
+    block-size: 28px;
   }
 
   .save-button .button__text {
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 0.9;
+    white-space: nowrap;
   }
 
   .dialog[open] {
